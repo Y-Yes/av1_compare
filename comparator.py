@@ -70,7 +70,7 @@ class EncodingComparator:
 
         size_mb, elapsed = result
         ratio = segment.size_mb / size_mb if size_mb > 0 else 0
-        print(f"    {size_mb:.2f} MB  ({ratio:.1f}× smaller)  [{elapsed:.0f}s encode]")
+        print(f"    {size_mb:.2f} MB  ({ratio:.1f}x smaller)  [{elapsed:.0f}s encode]")
 
         saved = self._extract_frames(
             idx, variant, encoded_path, raw_dir, output_dir,
@@ -140,7 +140,7 @@ class EncodingComparator:
 
             line1 = (
                 f"{variant.label.strip()}"
-                f"   |   {size_mb:.2f} MB  ({ratio:.1f}× smaller)"
+                f"   |   {size_mb:.2f} MB  ({ratio:.1f}x smaller)"
             )
             line2 = (
                 f"t={ts:.1f}s  ·  CRF {variant.crf}"

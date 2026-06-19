@@ -34,7 +34,7 @@ def main() -> None:
         duration = max(1, int(available))
 
     output_dir = args.output or Path(f"av1_compare_{int(time.time())}")
-    variants = [EncodingVariant(*v) for v in DEFAULT_VARIANTS]
+    variants = DEFAULT_VARIANTS
 
     comparator = EncodingComparator(
         variants=variants,
