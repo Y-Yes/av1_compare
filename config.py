@@ -1,9 +1,7 @@
 from av1_compare.models import EncodingVariant
 
-# ══════════════════════════════════════════════════════════════════════════════
-# VARIANTS — Edit parameters, labels auto-generate!
 # Layout: (banner color, description, crf, preset, vf_filter, extra_svt_params)
-# ══════════════════════════════════════════════════════════════════════════════
+
 DEFAULT_VARIANTS: list[EncodingVariant] = [
     # ── No denoising ──────────────────────────────────
     EncodingVariant("A", "No denoise", 28, 2),

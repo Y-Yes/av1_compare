@@ -199,7 +199,7 @@ class EncodingComparator:
     def _print_footer(out: Path) -> None:
         print()
         print("=" * 62)
-        print(f"  ✓  Done  →  {out}/")
+        print(f"  Saved at  =>  {out}/")
         print()
         print("  Frames are grouped into timestamped folders.")
         print("  Open the pictures in an image viewer and flip through")
