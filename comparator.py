@@ -85,6 +85,9 @@ class EncodingComparator:
         output: Path,
     ) -> Optional[tuple[float, float]]:
         cmd = ["ffmpeg", "-v", "error", "-i", str(segment)]
+        if variant.pix_fmt:
+            cmd += ["-pix_fmt", variant.pix_fmt]
+
         if variant.vf_filter:
             cmd += ["-vf", variant.vf_filter]
         
@@ -198,8 +201,8 @@ class EncodingComparator:
         print("=" * 62)
         print(f"  ✓  Done  →  {out}/")
         print()
-        print("  Frames are grouped into per-timestamp folders.")
-        print("  Open any two folders side by side in an image viewer")
-        print("  to compare encoding variants at the same point in time.")
+        print("  Frames are grouped into timestamped folders.")
+        print("  Open the pictures in an image viewer and flip through")
+        print("  to compare encoding variants at the same frame.")
         print("=" * 62)
         print()

@@ -22,6 +22,7 @@ class EncodingVariant:
     svt_preset: int
     vf_filter: Optional[str] = None
     extra_svt_params: Optional[str] = None
+    pix_fmt: Optional[str] = None
 
     @property
     def label(self) -> str:
