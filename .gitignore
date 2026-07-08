@@ -1,1 +1,13 @@
 __pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+env/
+.env/
+av1_compare_*/
+.DS_Store
+Thumbs.db
+*.egg-info/
+dist/
+build/

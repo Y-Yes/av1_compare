@@ -30,8 +30,12 @@ def main() -> None:
     available = total_dur - start
     duration = args.duration if args.duration is not None else min(20, int(total_dur))
     if duration > available:
-        print(f"  WARNING: Only {available:.1f}s available from that start point; using that.")
-        duration = max(1, int(available))
+        clamped = max(1, int(available))
+        print(f"  WARNING: Requested {duration}s but only {available:.1f}s available; using {clamped}s.")
+        duration = clamped
+    elif available < 1:
+        print(f"  WARNING: Only {available:.1f}s available from that start point; using {max(1, int(available))}s.")
+        duration = 1
 
     output_dir = args.output or Path(f"av1_compare_{int(time.time())}")
     variants = DEFAULT_VARIANTS

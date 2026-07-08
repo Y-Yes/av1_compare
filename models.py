@@ -29,12 +29,8 @@ class EncodingVariant:
         return f"{self.series_id} {self.description} CRF {self.crf} P{self.svt_preset}"
 
     @property
-    def series(self) -> str:
-        return self.series_id
-
-    @property
     def accent_color(self) -> tuple[int, int, int]:
-        return SERIES_COLORS.get(self.series, DEFAULT_ACCENT)
+        return SERIES_COLORS.get(self.series_id, DEFAULT_ACCENT)
 
     @property
     def safe_label(self) -> str:

@@ -164,17 +164,21 @@ class EncodingComparator:
     ) -> str:
         if not vf:
             return "no denoise"
-        if "nlmeans" in vf and "film-grain" in (extra_svt or ""):
-            return "hqdn3d + nlmeans + film-grain"
+
+        parts = []
+        if "hqdn3d" in vf:
+            if "10:8" in vf:
+                parts.append("hqdn3d heavy")
+            elif "6:5" in vf:
+                parts.append("hqdn3d medium")
+            else:
+                parts.append("hqdn3d light")
         if "nlmeans" in vf:
-            return "hqdn3d + nlmeans"
-        if "10:8" in vf:
-            return "hqdn3d heavy"
-        if "6:5" in vf:
-            return "hqdn3d medium"
-        if vf.startswith("hqdn3d"):
-            return "hqdn3d light"
-        return vf
+            parts.append("nlmeans")
+        if "film-grain" in (extra_svt or ""):
+            parts.append("film-grain")
+
+        return " + ".join(parts) if parts else vf
 
     def _print_header(
         self,
